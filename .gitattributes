@@ -1,0 +1,15 @@
+# Python source
+*.py text eol=lf
+
+# Documentation
+*.md text eol=lf
+
+# Configuration
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# Binary CAD and 3D files (Git LFS)
+*.stl filter=lfs diff=lfs merge=lfs -text
+*.dae filter=lfs diff=lfs merge=lfs -text
+*.step filter=lfs diff=lfs merge=lfs -text
