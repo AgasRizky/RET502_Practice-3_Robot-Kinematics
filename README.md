@@ -9,6 +9,9 @@ pada pengembangan proyek robotika.
 Proyek ini mengimplementasikan sistem kontrol PID sederhana menggunakan
 Python sebagai dasar pengembangan dan pengujian algoritma kendali robot.
 
+Selain PID, tersedia library invers kinematik robot omni 3 roda
+(`software/kinematics/`, dokumentasi di `docs/three-wheel-kinematics.md`).
+
 ## Repository Structure
 
 - hardware/: Dokumentasi perangkat keras robot.
