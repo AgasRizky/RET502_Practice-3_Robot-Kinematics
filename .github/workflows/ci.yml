@@ -1,18 +1,18 @@
-name: PID Controller CI
+name: CI
 
 on:
   push:
-    branches:
-      - main
-      - feature/anti-windup
-
+    branches: ["**"]
   pull_request:
-    branches:
-      - main
+    branches: ["**"]
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
 
     steps:
       - name: Checkout repository
@@ -21,7 +21,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
-      - name: Run PID unit tests
-        run: PYTHONPATH=software python -m unittest discover -s tests -v
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run Ruff
+        run: ruff check .
+
+      - name: Run Pytest
+        run: pytest -v

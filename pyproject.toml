@@ -1,0 +1,12 @@
+[project]
+name = "diffdrive"
+version = "0.1.0"
+description = "Differential Drive Robot Kinematics Library"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

@@ -2,19 +2,25 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
-.pytest_cache/
+
+# Virtual environment
 .venv/
 venv/
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Build
 build/
 dist/
-install/
-log/
 
 # ROS 2
-*.bag
-*.db3
+install/
+log/
+build/
 
 # Environment
 .env
