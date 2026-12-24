@@ -3,14 +3,37 @@
 import math
 
 
-def forward(v_left: float, v_right: float, wheel_base: float) -> tuple[float, float]:
-    """Menghitung kecepatan linear (v) dan kecepatan sudut (w) dari kecepatan roda."""
+def forward(
+    v_left: float,
+    v_right: float,
+    wheel_base: float,
+) -> tuple[float, float]:
+    """Menghitung kecepatan linear dan sudut robot."""
     if wheel_base <= 0:
         raise ValueError("wheel_base must be greater than zero")
 
     v = 0.5 * (v_left + v_right)
     w = (v_right - v_left) / wheel_base
     return v, w
+
+
+def inverse(
+    v: float,
+    w: float,
+    wheel_radius: float,
+    wheel_base: float,
+) -> tuple[float, float]:
+    """Menghitung kecepatan sudut roda kiri dan kanan."""
+    if wheel_radius <= 0:
+        raise ValueError("wheel_radius must be greater than zero")
+
+    if wheel_base <= 0:
+        raise ValueError("wheel_base must be greater than zero")
+
+    v_left = (v - (wheel_base / 2.0) * w) / wheel_radius
+    v_right = (v + (wheel_base / 2.0) * w) / wheel_radius
+
+    return v_left, v_right
 
 
 def integrate_pose(
