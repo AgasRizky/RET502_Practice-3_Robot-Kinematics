@@ -2,12 +2,20 @@
 
 Setup awal pustaka kinematika *differential drive* untuk `RET502_Practice-3_Robot-Kinematics`.
 
-## Rencana Pengembangan Selanjutnya
-1. Forward & Pose Integration (awal)
-2. Dokumentasi teori & CI workflow
-3. Inverse Kinematics
-4. Saturasi Kecepatan Roda
-5. Odometry berdasarkan Encoder
+## Implemented Features
+
+1. Forward Kinematics
+2. Inverse Kinematics
+3. Pose Integration using Euler Method
+4. Unit Testing using Pytest
+5. Code Quality Checking using Ruff
+6. GitHub Actions CI
+
+## Future Development
+
+1. Wheel Velocity Saturation
+2. Encoder-Based Odometry
+3. Differential Drive Simulation
 
 ## Repository Structure
 
