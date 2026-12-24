@@ -1,36 +1,29 @@
-# RET502 Robot Agastya - Assignment 2
+# Differential Drive Robot Kinematics (`diffdrive`)
 
-Repository ini dibuat untuk memenuhi Assignment 2 mata kuliah RET502
-dengan menerapkan Version Control System dan Continuous Integration
-pada pengembangan proyek robotika.
+Setup awal pustaka kinematika *differential drive* untuk `RET502_Practice-3_Robot-Kinematics`.
 
-## Project Overview
-
-Proyek ini mengimplementasikan sistem kontrol PID sederhana menggunakan
-Python sebagai dasar pengembangan dan pengujian algoritma kendali robot.
-
-Selain PID, tersedia library invers kinematik robot omni 3 roda
-(`software/kinematics/`, dokumentasi di `docs/three-wheel-kinematics.md`).
+## Rencana Pengembangan Selanjutnya
+1. Forward & Pose Integration (awal)
+2. Dokumentasi teori & CI workflow
+3. Inverse Kinematics
+4. Saturasi Kecepatan Roda
+5. Odometry berdasarkan Encoder
 
 ## Repository Structure
 
-- hardware/: Dokumentasi perangkat keras robot.
-- firmware/: Dokumentasi firmware mikrokontroler.
-- ros2_ws/: Workspace ROS 2.
-- docker/: Konfigurasi lingkungan pengembangan.
-- docs/: Dokumentasi proyek.
-- tests/: Unit testing.
-- .github/workflows/: Konfigurasi CI/CD.
-
-## Technologies
-
-- Ubuntu 24.04
-- Python
-- Git
-- GitHub
-- GitHub Actions
-
-## Author
-
-Agastya Ezaldi Rizky
-# RET502_Practice-3_Robot-Kinematics
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── diffdrive/
+│   ├── __init__.py
+│   └── kinematics.py
+├── tests/
+│   └── test_kinematics.py
+├── docs/
+│   └── teori-kinematika.md
+├── .gitignore
+├── pyproject.toml
+├── requirements-dev.txt
+└── README.md
