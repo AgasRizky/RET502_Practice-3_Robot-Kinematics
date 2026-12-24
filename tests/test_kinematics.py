@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from diffdrive import forward, integrate_pose, inverse, saturate_wheel_speeds
+from diffdrive import forward, integrate_pose, inverse, saturate_wheel_speeds, update_odometry
 
 
 def test_forward_gerak_lurus():
@@ -118,3 +118,60 @@ def test_saturasi_mempertahankan_perbandingan_roda():
 def test_saturasi_batas_maksimum_tidak_valid():
     with pytest.raises(ValueError):
         saturate_wheel_speeds(5.0, 10.0, 0.0)
+
+
+# Encoder-Based Odometry Tests
+
+
+def test_odometry_gerak_lurus():
+    x, y, theta = update_odometry(
+        0.0, 0.0, 0.0,
+        10.0, 10.0,
+        0.05, 0.30,
+    )
+
+    assert x == pytest.approx(0.5)
+    assert y == pytest.approx(0.0)
+    assert theta == pytest.approx(0.0)
+
+
+def test_odometry_berputar_di_tempat():
+    x, y, theta = update_odometry(
+        0.0, 0.0, 0.0,
+        -3.0, 3.0,
+        0.05, 0.30,
+    )
+
+    assert x == pytest.approx(0.0)
+    assert y == pytest.approx(0.0)
+    assert theta == pytest.approx(1.0)
+
+
+def test_odometry_gerak_melengkung():
+    x, y, theta = update_odometry(
+        0.0, 0.0, 0.0,
+        7.0, 13.0,
+        0.05, 0.30,
+    )
+
+    assert x == pytest.approx(0.5 * math.sin(1.0))
+    assert y == pytest.approx(0.5 * (1.0 - math.cos(1.0)))
+    assert theta == pytest.approx(1.0)
+
+
+def test_odometry_radius_tidak_valid():
+    with pytest.raises(ValueError):
+        update_odometry(
+            0.0, 0.0, 0.0,
+            1.0, 1.0,
+            0.0, 0.30,
+        )
+
+
+def test_odometry_wheel_base_tidak_valid():
+    with pytest.raises(ValueError):
+        update_odometry(
+            0.0, 0.0, 0.0,
+            1.0, 1.0,
+            0.05, 0.0,
+        )
