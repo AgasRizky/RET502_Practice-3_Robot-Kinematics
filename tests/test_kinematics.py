@@ -2,7 +2,14 @@ import math
 
 import pytest
 
-from diffdrive import forward, integrate_pose, inverse, saturate_wheel_speeds, update_odometry
+from diffdrive import (
+    forward,
+    integrate_pose,
+    inverse,
+    odometry_from_ticks,
+    saturate_wheel_speeds,
+    update_odometry,
+)
 
 
 def test_forward_gerak_lurus():
@@ -175,3 +182,59 @@ def test_odometry_wheel_base_tidak_valid():
             1.0, 1.0,
             0.05, 0.0,
         )
+
+
+class TestOdometryFromTicks:
+    def test_straight_motion(self):
+        x, y, theta = odometry_from_ticks(
+            0.0, 0.0, 0.0,
+            250, 250,
+            500,
+            0.05, 0.3,
+        )
+
+        assert x == pytest.approx(0.05 * math.pi)
+        assert y == pytest.approx(0.0)
+        assert theta == pytest.approx(0.0)
+
+    def test_curved_motion(self):
+        x, y, theta = odometry_from_ticks(
+            0.0, 0.0, 0.0,
+            25, 75,
+            100,
+            0.05, 0.3,
+        )
+
+        assert x == pytest.approx(0.15)
+        assert y == pytest.approx(0.0401923789)
+        assert theta == pytest.approx(math.pi / 6)
+
+    def test_rotation_in_place(self):
+        x, y, theta = odometry_from_ticks(
+            0.0, 0.0, 0.0,
+            -250, 250,
+            500,
+            0.05, 0.3,
+        )
+
+        assert x == pytest.approx(0.0)
+        assert y == pytest.approx(0.0)
+        assert theta == pytest.approx(math.pi / 3)
+
+    def test_invalid_ticks_per_revolution(self):
+        with pytest.raises(ValueError):
+            odometry_from_ticks(
+                0.0, 0.0, 0.0,
+                100, 100,
+                0,
+                0.05, 0.3,
+            )
+
+    def test_invalid_wheel_radius(self):
+        with pytest.raises(ValueError):
+            odometry_from_ticks(
+                0.0, 0.0, 0.0,
+                100, 100,
+                500,
+                0.0, 0.3,
+            )
