@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from diffdrive import forward, integrate_pose, inverse
+from diffdrive import forward, integrate_pose, inverse, saturate_wheel_speeds
 
 
 def test_forward_gerak_lurus():
@@ -85,3 +85,36 @@ def test_inverse_radius_roda_tidak_valid():
 def test_inverse_wheel_base_tidak_valid():
     with pytest.raises(ValueError):
         inverse(0.5, 0.0, 0.05, 0.0)
+
+
+def test_saturasi_kecepatan_roda():
+    left, right = saturate_wheel_speeds(15.0, 20.0, 10.0)
+
+    assert left == pytest.approx(7.5)
+    assert right == pytest.approx(10.0)
+
+
+def test_saturasi_kecepatan_negatif():
+    left, right = saturate_wheel_speeds(-15.0, -20.0, 10.0)
+
+    assert left == pytest.approx(-7.5)
+    assert right == pytest.approx(-10.0)
+
+
+def test_saturasi_kecepatan_tidak_diperlukan():
+    left, right = saturate_wheel_speeds(5.0, 8.0, 10.0)
+
+    assert left == pytest.approx(5.0)
+    assert right == pytest.approx(8.0)
+
+
+def test_saturasi_mempertahankan_perbandingan_roda():
+    left, right = saturate_wheel_speeds(10.0, 20.0, 5.0)
+
+    assert left == pytest.approx(2.5)
+    assert right == pytest.approx(5.0)
+
+
+def test_saturasi_batas_maksimum_tidak_valid():
+    with pytest.raises(ValueError):
+        saturate_wheel_speeds(5.0, 10.0, 0.0)
