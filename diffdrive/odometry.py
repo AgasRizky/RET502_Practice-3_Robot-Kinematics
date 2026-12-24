@@ -53,3 +53,44 @@ def update_odometry(
     )
 
     return x, y, theta
+
+def odometry_from_ticks(
+    x: float,
+    y: float,
+    theta: float,
+    delta_left_ticks: int,
+    delta_right_ticks: int,
+    ticks_per_revolution: int,
+    wheel_radius: float,
+    wheel_base: float,
+) -> tuple[float, float, float]:
+    """Memperbarui pose robot berdasarkan perubahan tick encoder.
+
+    Args:
+        x: Posisi X robot (meter).
+        y: Posisi Y robot (meter).
+        theta: Orientasi robot (radian).
+        delta_left_ticks: Perubahan tick encoder roda kiri.
+        delta_right_ticks: Perubahan tick encoder roda kanan.
+        ticks_per_revolution: Jumlah tick dalam satu putaran roda.
+        wheel_radius: Radius roda (meter).
+        wheel_base: Jarak antara roda kiri dan kanan (meter).
+
+    Returns:
+        Tuple berisi posisi X, posisi Y, dan orientasi baru.
+    """
+    if ticks_per_revolution <= 0:
+        raise ValueError("ticks_per_revolution must be greater than zero")
+
+    delta_left = (2.0 * math.pi * delta_left_ticks) / ticks_per_revolution
+    delta_right = (2.0 * math.pi * delta_right_ticks) / ticks_per_revolution
+
+    return update_odometry(
+        x,
+        y,
+        theta,
+        delta_left,
+        delta_right,
+        wheel_radius,
+        wheel_base,
+    )

@@ -6,12 +6,13 @@ from .kinematics import (
     inverse,
     saturate_wheel_speeds,
 )
-from .odometry import update_odometry
+from .odometry import odometry_from_ticks, update_odometry
 
 __all__ = [
     "forward",
     "integrate_pose",
     "inverse",
+    "odometry_from_ticks",
     "saturate_wheel_speeds",
     "update_odometry",
 ]
