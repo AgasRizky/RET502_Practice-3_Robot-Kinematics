@@ -10,6 +10,7 @@ Setup awal pustaka kinematika *differential drive* untuk `RET502_Practice-3_Robo
 4. Unit Testing using Pytest
 5. Code Quality Checking using Ruff
 6. GitHub Actions CI
+7. Encoder-Based Odometry
 
 ## Future Development
 
